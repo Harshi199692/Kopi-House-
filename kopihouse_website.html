@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi House — Sri Lanka's Finest Coffee</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           KOPI HOUSE — Sri Lanka Coffee Shop
+           Aesthetic: Warm, earthy, refined luxury meets tropical soul
+           ============================================================ */
+
+        :root {
+            --espresso:   #1C0A00;
+            --roast:      #3D1C02;
+            --mocha:      #6F4E37;
+            --caramel:    #C68642;
+            --cream:      #F5E6C8;
+            --milk:       #FDF6E3;
+            --leaf:       #4A7C59;
+            --spice:      #B85C38;
+            --gold:       #D4A843;
+            --white:      #FFFFFF;
+
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body:    'DM Sans', sans-serif;
+
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-warm: 0 8px 32px rgba(28,10,0,0.15);
+            --shadow-lg:   0 20px 60px rgba(28,10,0,0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--milk);
+            color: var(--espresso);
+            overflow-x: hidden;
+        }
+
+        /* ============================================================
+           NAVBAR
+           ============================================================ */
+        .navbar {
+            background: transparent;
+            padding: 20px 0;
+            transition: var(--transition);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background: rgba(28, 10, 0, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 12px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .navbar-brand {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--cream) !important;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .navbar-brand span { color: var(--gold); }
+
+        .navbar-toggler {
+            border: 2px solid var(--cream);
+            padding: 6px 10px;
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28245,230,200,1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .nav-link {
+            color: rgba(245,230,200,0.85) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 8px 16px !important;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 4px; left: 16px;
+            width: 0; height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover { color: var(--gold) !important; }
+        .nav-link:hover::after { width: calc(100% - 32px); }
+
+        .nav-btn {
+            background: var(--gold);
+            color: var(--espresso) !important;
+            border-radius: 50px;
+            padding: 8px 24px !important;
+            font-weight: 600;
+        }
+        .nav-btn:hover { background: var(--caramel); transform: translateY(-1px); }
+        .nav-btn::after { display: none; }
+
+        /* ============================================================
+           HERO SECTION
+           ============================================================ */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: var(--espresso);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.05);
+            transition: transform 8s ease;
+            filter: brightness(0.45);
+        }
+
+        .hero:hover .hero-bg { transform: scale(1.08); }
+
+        /* Warm overlay gradient */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(28,10,0,0.7) 0%,
+                rgba(61,28,2,0.3) 50%,
+                rgba(28,10,0,0.6) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212,168,67,0.2);
+            border: 1px solid rgba(212,168,67,0.4);
+            color: var(--gold);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 900;
+            color: var(--cream);
+            line-height: 1.0;
+            margin-bottom: 24px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: rgba(245,230,200,0.75);
+            max-width: 480px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .btn-hero-primary {
+            background: var(--gold);
+            color: var(--espresso);
+            border: none;
+            padding: 15px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-hero-primary:hover {
+            background: var(--cream);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(212,168,67,0.4);
+            color: var(--espresso);
+        }
+
+        .btn-hero-outline {
+            background: transparent;
+            color: var(--cream);
+            border: 2px solid rgba(245,230,200,0.4);
+            padding: 13px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-hero-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 56px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(245,230,200,0.15);
+        }
+
+        .hero-stat-num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+        }
+        .hero-stat-label {
+            font-size: 0.78rem;
+            color: rgba(245,230,200,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(245,230,200,0.5);
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%,100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ============================================================
+           SECTION STYLES
+           ============================================================ */
+        section { padding: 100px 0; }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--caramel);
+            margin-bottom: 16px;
+        }
+
+        .section-label::before, .section-label::after {
+            content: '';
+            width: 30px; height: 1px;
+            background: var(--caramel);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            color: var(--espresso);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .section-title em { color: var(--caramel); font-style: italic; }
+
+        .section-text {
+            font-size: 1rem;
+            color: var(--mocha);
+            line-height: 1.8;
+            max-width: 520px;
+        }
+
+        /* ============================================================
+           ABOUT SECTION
+           ============================================================ */
+        .about-section { background: var(--milk); }
+
+        .about-img-wrap {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-img-accent {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 6px solid var(--milk);
+            box-shadow: var(--shadow-warm);
+        }
+
+        .about-badge-float {
+            position: absolute;
+            top: 30px;
+            left: -20px;
+            background: var(--espresso);
+            color: var(--cream);
+            padding: 16px 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-warm);
+        }
+
+        .about-badge-float .num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .about-badge-float .lbl {
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 28px;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            width: 48px; height: 48px;
+            background: var(--cream);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            border: 2px solid rgba(198,134,66,0.2);
+        }
+
+        .feature-title { font-weight: 700; color: var(--espresso); margin-bottom: 4px; }
+        .feature-desc  { font-size: 0.88rem; color: var(--mocha); line-height: 1.6; }
+
+        /* ============================================================
+           MENU SECTION
+           ============================================================ */
+        .menu-section {
+            background: var(--espresso);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .menu-section .section-title { color: var(--cream); }
+        .menu-section .section-label { color: var(--gold); }
+        .menu-section .section-label::before,
+        .menu-section .section-label::after { background: var(--gold); }
+
+        .menu-tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .menu-tab {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 1.5px solid rgba(245,230,200,0.2);
+            background: transparent;
+            color: rgba(245,230,200,0.6);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            letter-spacing: 0.5px;
+        }
+
+        .menu-tab.active,
+        .menu-tab:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--espresso);
+        }
+
+        .menu-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(245,230,200,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.09);
+            border-color: rgba(212,168,67,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .menu-card-img { transform: scale(1.05); }
+
+        .menu-card-body { padding: 20px; }
+
+        .menu-card-tag {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .menu-card-name {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--cream);
+            margin-bottom: 8px;
+        }
+
+        .menu-card-desc {
+            font-size: 0.82rem;
+            color: rgba(245,230,200,0.55);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-price {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .menu-price span { font-size: 0.75rem; color: rgba(245,230,200,0.4); font-family: var(--font-body); }
+
+        .btn-order {
+            background: rgba(212,168,67,0.15);
+            border: 1px solid rgba(212,168,67,0.3);
+            color: var(--gold);
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-order:hover {
+            background: var(--gold);
+            color: var(--espresso);
+        }
+
+        .menu-badge-popular {
+            position: absolute;
+            top: 12px; right: 12px;
+            background: var(--spice);
+            color: white;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ============================================================
+           GALLERY / ATMOSPHERE SECTION
+           ============================================================ */
+        .gallery-section { background: var(--cream); }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: auto;
+            gap: 16px;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .gallery-item:hover img { transform: scale(1.06); }
+
+        .gallery-item-1 { grid-column: 1 / 7; grid-row: 1; height: 340px; }
+        .gallery-item-2 { grid-column: 7 / 10; grid-row: 1; height: 340px; }
+        .gallery-item-3 { grid-column: 10 / 13; grid-row: 1; height: 340px; }
+        .gallery-item-4 { grid-column: 1 / 5; grid-row: 2; height: 260px; }
+        .gallery-item-5 { grid-column: 5 / 9; grid-row: 2; height: 260px; }
+        .gallery-item-6 { grid-column: 9 / 13; grid-row: 2; height: 260px; }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(28,10,0,0.7) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        .gallery-caption {
+            color: var(--cream);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* ============================================================
+           TESTIMONIALS
+           ============================================================ */
+        .testimonials-section { background: var(--milk); }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(28,10,0,0.06);
+            border: 1px solid rgba(198,134,66,0.1);
+            height: 100%;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-warm);
+        }
+
+        .testimonial-quote {
+            font-size: 3rem;
+            color: var(--gold);
+            font-family: var(--font-display);
+            line-height: 1;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--mocha);
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .testimonial-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 16px; }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--cream);
+        }
+
+        .testimonial-name { font-weight: 700; font-size: 0.9rem; color: var(--espresso); }
+        .testimonial-role { font-size: 0.78rem; color: var(--mocha); }
+
+        /* ============================================================
+           SPECIAL OFFER BANNER
+           ============================================================ */
+        .offer-section {
+            background: linear-gradient(135deg, var(--roast) 0%, var(--espresso) 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-section::before {
+            content: '☕';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.04;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            line-height: 1;
+        }
+
+        .offer-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 900;
+            color: var(--cream);
+            margin-bottom: 16px;
+        }
+
+        .offer-title em { color: var(--gold); font-style: italic; }
+
+        .offer-text { color: rgba(245,230,200,0.7); font-size: 1rem; line-height: 1.7; margin-bottom: 32px; }
+
+        .offer-timer {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .timer-box {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 16px 20px;
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .timer-num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .timer-label { font-size: 0.65rem; color: rgba(245,230,200,0.5); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+        /* ============================================================
+           LOCATION SECTION
+           ============================================================ */
+        .location-section { background: var(--cream); }
+
+        .info-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(28,10,0,0.06);
+            height: 100%;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 44px; height: 44px;
+            background: var(--cream);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            color: var(--caramel);
+        }
+
+        .info-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--caramel); margin-bottom: 4px; }
+        .info-value { font-size: 0.92rem; color: var(--espresso); font-weight: 500; line-height: 1.5; }
+
+        .map-embed {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 100%;
+            min-height: 400px;
+            box-shadow: var(--shadow-warm);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            background: linear-gradient(135deg, var(--roast), var(--espresso));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            gap: 16px;
+            border-radius: 20px;
+        }
+
+        .map-placeholder i { font-size: 3rem; color: var(--gold); }
+        .map-placeholder h4 { font-family: var(--font-display); font-size: 1.3rem; }
+        .map-placeholder p { font-size: 0.85rem; opacity: 0.6; text-align: center; }
+
+        /* ============================================================
+           NEWSLETTER
+           ============================================================ */
+        .newsletter-section {
+            background: var(--leaf);
+            padding: 80px 0;
+        }
+
+        .newsletter-title {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--cream);
+            margin-bottom: 12px;
+        }
+
+        .newsletter-text { color: rgba(245,230,200,0.75); margin-bottom: 32px; }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid rgba(245,230,200,0.2);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            color: var(--cream);
+            font-size: 0.9rem;
+            font-family: var(--font-body);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .newsletter-input::placeholder { color: rgba(245,230,200,0.5); }
+        .newsletter-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.15); }
+
+        .newsletter-btn {
+            background: var(--gold);
+            color: var(--espresso);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-family: var(--font-body);
+        }
+        .newsletter-btn:hover { background: var(--cream); transform: translateY(-2px); }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        footer {
+            background: var(--espresso);
+            color: rgba(245,230,200,0.7);
+            padding: 60px 0 24px;
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--cream);
+            margin-bottom: 16px;
+        }
+        .footer-brand span { color: var(--gold); }
+
+        .footer-tagline { font-size: 0.85rem; line-height: 1.7; max-width: 280px; }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .social-btn {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(245,230,200,0.2);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(245,230,200,0.6);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        .social-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--espresso); }
+
+        .footer-heading {
+            font-weight: 700;
+            color: var(--cream);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a {
+            color: rgba(245,230,200,0.6);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: var(--transition);
+        }
+        .footer-links a:hover { color: var(--gold); padding-left: 4px; }
+
+        .footer-divider {
+            border-color: rgba(245,230,200,0.1);
+            margin: 40px 0 20px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.8rem;
+        }
+
+        .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+        /* ============================================================
+           WHATSAPP FLOAT BUTTON
+           ============================================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            width: 56px; height: 56px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            transition: var(--transition);
+            animation: pulse-wa 2s infinite;
+        }
+        @keyframes pulse-wa {
+            0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+            50% { box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+        }
+        .whatsapp-float:hover { transform: scale(1.1) translateY(-3px); color: white; }
+
+        /* ============================================================
+           BACK TO TOP
+           ============================================================ */
+        .back-top {
+            position: fixed;
+            bottom: 100px;
+            right: 28px;
+            z-index: 999;
+            width: 44px; height: 44px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--espresso);
+            text-decoration: none;
+            font-size: 1rem;
+            box-shadow: var(--shadow-warm);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            pointer-events: none;
+        }
+        .back-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .back-top:hover { background: var(--caramel); color: white; transform: translateY(-3px); }
+
+        /* ============================================================
+           UTILITIES
+           ============================================================ */
+        .text-gold { color: var(--gold); }
+        .text-cream { color: var(--cream); }
+        .bg-espresso { background: var(--espresso); }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--espresso);
+            border: none;
+            padding: 13px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-gold:hover { background: var(--caramel); transform: translateY(-2px); color: var(--espresso); box-shadow: 0 8px 24px rgba(212,168,67,0.3); }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 991px) {
+            section { padding: 70px 0; }
+            .about-img-accent { display: none; }
+            .about-badge-float { display: none; }
+            .gallery-item-1 { grid-column: 1 / 13; }
+            .gallery-item-2 { grid-column: 1 / 7; }
+            .gallery-item-3 { grid-column: 7 / 13; }
+            .gallery-item-4 { grid-column: 1 / 5; }
+            .gallery-item-5 { grid-column: 5 / 9; }
+            .gallery-item-6 { grid-column: 9 / 13; }
+        }
+
+        @media (max-width: 767px) {
+            .hero-stats { gap: 24px; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-item-1, .gallery-item-2, .gallery-item-3 { grid-column: span 2; height: 220px; }
+            .gallery-item-4, .gallery-item-5, .gallery-item-6 { grid-column: span 1; height: 160px; }
+            .newsletter-form { flex-direction: column; }
+            .offer-timer { gap: 10px; }
+            .timer-box { min-width: 58px; padding: 12px 14px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 2.8rem; }
+            .hero-stats { flex-wrap: wrap; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         NAVBAR
+         ============================================================ -->
+    <nav class="navbar navbar-expand-lg" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Kopi<span>House</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link nav-btn" href="https://wa.me/94771234567" target="_blank">
+                            <i class="fab fa-whatsapp me-1"></i> Order Now
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <!-- <div class="hero-badge" data-aos="fade-down">
+                    <i class="fas fa-mug-hot"></i>
+                    Sri Lanka's Finest Coffee Since 2015
+                </div> -->
+                <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
+                    Where Every<br>Sip Tells <em>a Story</em>
+                </h1>
+                <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                    Handcrafted brews from Ceylon's lush highlands. We source the finest single-origin beans and blend them with Sri Lankan warmth and hospitality.
+                </p>
+                <div class="d-flex gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="300">
+                    <a href="#menu" class="btn-hero-primary">
+                        <i class="fas fa-book-open"></i> Explore Menu
+                    </a>
+                    <a href="#about" class="btn-hero-outline">
+                        <i class="fas fa-play-circle"></i> Our Story
+                    </a>
+                </div>
+
+                <!-- <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+                    <div>
+                        <div class="hero-stat-num">15+</div>
+                        <div class="hero-stat-label">Coffee Blends</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-num">500+</div>
+                        <div class="hero-stat-label">Happy Guests Daily</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-num">9</div>
+                        <div class="hero-stat-label">Years of Excellence</div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT
+         ============================================================ -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-img-wrap">
+                        <img
+                            src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80"
+                            alt="Kopi House Interior"
+                            class="about-img-main"
+                        >
+                        <img
+                            src="https://images.unsplash.com/photo-1509785307050-d4066910ec1e?w=400&q=80"
+                            alt="Coffee Beans"
+                            class="about-img-accent d-none d-lg-block"
+                        >
+                        <!-- <div class="about-badge-float d-none d-lg-flex flex-column align-items-center">
+                            <div class="num">4.9</div>
+                            <div class="lbl">Rating</div>
+                            <div style="color:var(--gold);font-size:0.75rem;margin-top:4px">★★★★★</div>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <!-- <div class="section-label">Our Story</div> -->
+                    <h2 class="section-title">Rooted in Ceylon,<br><em>Crafted with Love</em></h2>
+                    <p class="section-text mb-4">
+                        Nestled in the heart of Matale, Kopi House was born from a deep love for Sri Lanka's rich coffee culture. We believe coffee is more than a drink — it's a conversation, a moment, a memory.
+                    </p>
+                    <p class="section-text mb-5">
+                        From single-origin Ceylon beans to aromatic spiced lattes inspired by our island's heritage, every cup is an experience crafted with passion and precision.
+                    </p>
+
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+                        <!-- <div class="feature-icon"></div> -->
+                        <div>
+                            <div class="feature-title">Single-Origin Ceylon Beans</div>
+                            <div class="feature-desc">Sourced directly from Nuwara Eliya and Badulla highlands, supporting local farmers.</div>
+                        </div>
+                    </div>
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+                        <!-- <div class="feature-icon"></div> -->
+                        <div>
+                            <div class="feature-title">Fresh & Natural Ingredients</div>
+                            <div class="feature-desc">All syrups, spice blends and dairy sourced fresh locally — no artificial flavours.</div>
+                        </div>
+                    </div>
+                    <!-- <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-icon">🏆</div>
+                        <div>
+                            <div class="feature-title">Award-Winning Baristas</div>
+                            <div class="feature-desc">Our team has competed in Sri Lanka Barista Championship 2022 & 2023.</div>
+                        </div>
+                    </div> -->
+
+                    <a href="#menu" class="btn-gold mt-2">
+                        <i class="fas fa-mug-hot"></i> View Our Menu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         MENU
+         ============================================================ -->
+    <section class="menu-section" id="menu">
+        <div class="container position-relative">
+            <div class="text-center mb-5">
+                <div class="section-label justify-content-center" data-aos="fade-down">Our Offerings</div>
+                <h2 class="section-title" data-aos="fade-up">Crafted <em>for Every Mood</em></h2>
+                <p class="text-center mb-5" style="color:rgba(245,230,200,0.6);max-width:500px;margin:0 auto" data-aos="fade-up" data-aos-delay="100">
+                    From bold espresso to delicate Ceylon spiced lattes — discover your perfect cup.
+                </p>
+            </div>
+
+            <!-- Menu Tabs -->
+            <div class="menu-tabs" data-aos="fade-up">
+                <button class="menu-tab active" onclick="filterMenu(this, 'all')">All Items</button>
+                <button class="menu-tab" onclick="filterMenu(this, 'hot')">☕ Hot Drinks</button>
+                <button class="menu-tab" onclick="filterMenu(this, 'cold')">🧊 Cold Drinks</button>
+                <button class="menu-tab" onclick="filterMenu(this, 'food')">🥐 Food</button>
+                <button class="menu-tab" onclick="filterMenu(this, 'special')">✨ Specials</button>
+            </div>
+
+            <div class="row g-4" id="menuGrid">
+                <!-- HOT -->
+                <div class="col-md-6 col-lg-3 menu-item" data-cat="hot" data-aos="fade-up" data-aos-delay="0">
+                    <div class="menu-card position-relative">
+                        <div style="overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&q=80" alt="Espresso" class="menu-card-img">
+                        </div>
+                        <span class="menu-badge-popular">Popular</span>
+                        <div class="menu-card-body">
+                            <div class="menu-card-tag">Hot Coffee</div>
+                            <div class="menu-card-name">Ceylon Espresso</div>
+                            <div class="menu-card-desc">Bold single-origin shot from Nuwara Eliya highlands with rich crema.</div>
+                            <div class="menu-card-footer">
+                                <div class="menu-price">Rs. 350 <span>/ shot</span></div>
+                                <a href="#contact" class="btn-order">Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 menu-item" data-cat="special" data-aos="fade-up" data-aos-delay="100">
+                    <div class="menu-card position-relative">
+                        <div style="overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=400&q=80" alt="Spiced Latte" class="menu-card-img">
+                        </div>
+                        <span class="menu-badge-popular">Signature</span>
+                        <div class="menu-card-body">
+                            <div class="menu-card-tag">Signature Blend</div>
+                            <div class="menu-card-name">Ceylon Spice Latte</div>
+                            <div class="menu-card-desc">Espresso with cardamom, cinnamon & clove — inspired by Sri Lankan spice trade.</div>
+                            <div class="menu-card-footer">
+                                <div class="menu-price">Rs. 650</div>
+                                <a href="#contact" class="btn-order">Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 menu-item" data-cat="cold" data-aos="fade-up" data-aos-delay="200">
+                    <div class="menu-card">
+                        <div style="overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt="Iced Coffee" class="menu-card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-tag">Cold Brew</div>
+                            <div class="menu-card-name">Tropical Cold Brew</div>
+                            <div class="menu-card-desc">18-hour cold brewed Ceylon coffee over ice with a hint of coconut water.</div>
+                            <div class="menu-card-footer">
+                                <div class="menu-price">Rs. 750</div>
+                                <a href="#contact" class="btn-order">Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 menu-item" data-cat="hot" data-aos="fade-up" data-aos-delay="300">
+                    <div class="menu-card">
+                        <div style="overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=400&q=80" alt="Cappuccino" class="menu-card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-tag">Hot Coffee</div>
+                            <div class="menu-card-name">Velvety Cappuccino</div>
+                            <div class="menu-card-desc">Double shot espresso with thick microfoam milk and dusted cocoa powder.</div>
+                            <div class="menu-card-footer">
+                                <div class="menu-price">Rs. 550</div>
+                                <a href="#contact" class="btn-order">Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 menu-item" data-cat="cold" data-aos="fade-up" data-aos-delay="0">
+                    <div class="menu-card">
+                        <div style="overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=80" alt="Frappe" class="menu-card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-tag">Blended</div>
+                            <div class="menu-card-name">King Coconut Frappe</div>
+                            <div class="menu-card-desc">Blended coffee with Sri Lankan king coconut cream, topped with whipped cream.</div>
+                            <div class="menu-card-footer">
+                                <div class="menu-price">Rs. 850</div>
+                                <a href="#contact" class="btn-order">Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 menu-item" data-cat="food" data-aos="fade-up" data-aos-delay="100">
+                    <div class="menu-card">
+                        <div style="overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=400&q=80" alt="Croissant" class="menu-card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-tag">Bakery</div>
+                            <div class="menu-card-name">Butter Croissant</div>
+                            <div class="menu-card-desc">Freshly baked flaky croissant with local butter, served warm with jam.</div>
+                            <div class="menu-card-footer">
+                                <div class="menu-price">Rs. 380</div>
+                                <a href="#contact" class="btn-order">Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 menu-item" data-cat="special" data-aos="fade-up" data-aos-delay="200">
+                    <div class="menu-card position-relative">
+                        <div style="overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?w=400&q=80" alt="Dalgona" class="menu-card-img">
+                        </div>
+                        <span class="menu-badge-popular">New</span>
+                        <div class="menu-card-body">
+                            <div class="menu-card-tag">Special</div>
+                            <div class="menu-card-name">Cinnamon Dalgona</div>
+                            <div class="menu-card-desc">Whipped Ceylon coffee cloud over chilled milk with cinnamon from Kandy.</div>
+                            <div class="menu-card-footer">
+                                <div class="menu-price">Rs. 700</div>
+                                <a href="#contact" class="btn-order">Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 menu-item" data-cat="food" data-aos="fade-up" data-aos-delay="300">
+                    <div class="menu-card">
+                        <div style="overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400&q=80" alt="Cheesecake" class="menu-card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-tag">Dessert</div>
+                            <div class="menu-card-name">Mango Cheesecake</div>
+                            <div class="menu-card-desc">Creamy no-bake cheesecake with local Alphonso mango glaze.</div>
+                            <div class="menu-card-footer">
+                                <div class="menu-price">Rs. 490</div>
+                                <a href="#contact" class="btn-order">Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div class="text-center mt-5" data-aos="fade-up">
+                <a href="#contact" class="btn-gold">
+                    <i class="fas fa-utensils"></i> View Full Menu
+                </a>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- ============================================================
+         GALLERY
+         ============================================================ -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-label justify-content-center" data-aos="fade-down">Atmosphere</div>
+                <h2 class="section-title" data-aos="fade-up">Feel the <em>Kopi House Vibe</em></h2>
+            </div>
+
+            <div class="gallery-grid" data-aos="fade-up">
+                <div class="gallery-item gallery-item-1">
+                    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80" alt="Coffee shop interior">
+                    <div class="gallery-overlay"><div class="gallery-caption">☕ Our cozy corner seating</div></div>
+                </div>
+                <div class="gallery-item gallery-item-2">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Latte art">
+                    <div class="gallery-overlay"><div class="gallery-caption">🎨 Barista latte art</div></div>
+                </div>
+                <div class="gallery-item gallery-item-3">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80" alt="Coffee beans">
+                    <div class="gallery-overlay"><div class="gallery-caption">🫘 Ceylon coffee beans</div></div>
+                </div>
+                <div class="gallery-item gallery-item-4">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80" alt="Cafe table">
+                    <div class="gallery-overlay"><div class="gallery-caption">🌿 Garden terrace</div></div>
+                </div>
+                <div class="gallery-item gallery-item-5">
+                    <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=500&q=80" alt="Coffee pour">
+                    <div class="gallery-overlay"><div class="gallery-caption">☕ Perfect pour</div></div>
+                </div>
+                <div class="gallery-item gallery-item-6">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80" alt="Pastries">
+                    <div class="gallery-overlay"><div class="gallery-caption">🥐 Fresh pastries daily</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SPECIAL OFFER
+         ============================================================ -->
+    <section class="offer-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <div class="section-label" style="color:var(--gold)">
+                        <span style="width:30px;height:1px;background:var(--gold);display:inline-block"></span>
+                        Limited Time
+                        <span style="width:30px;height:1px;background:var(--gold);display:inline-block"></span>
+                    </div>
+                    <h2 class="offer-title">Morning Bliss <em>Deal</em> 🌅</h2>
+                    <p class="offer-text">
+                        Enjoy any hot coffee + freshly baked croissant for just <strong style="color:var(--gold)">Rs. 650</strong> (save Rs. 280). Available every day from 7 AM to 11 AM. Start your day the Kopi House way!
+                    </p>
+                    <div class="offer-timer">
+                        <div class="timer-box">
+                            <div class="timer-num" id="t-h">08</div>
+                            <div class="timer-label">Hours</div>
+                        </div>
+                        <div class="timer-box">
+                            <div class="timer-num" id="t-m">30</div>
+                            <div class="timer-label">Mins</div>
+                        </div>
+                        <div class="timer-box">
+                            <div class="timer-num" id="t-s">00</div>
+                            <div class="timer-label">Secs</div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/94771234567" class="btn-gold" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Claim Offer on WhatsApp
+                    </a>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block text-center" data-aos="fade-left">
+                    <img
+                        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80"
+                        alt="Morning coffee"
+                        style="width:100%;max-width:420px;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,0.4)"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         TESTIMONIALS
+         ============================================================ -->
+   <!--  <section class="testimonials-section" id="reviews">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-label justify-content-center" data-aos="fade-down">Reviews</div>
+                <h2 class="section-title" data-aos="fade-up">What Our <em>Guests Say</em></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">The Ceylon Spice Latte is unlike anything I've ever tasted. The cardamom and cinnamon take you straight to a spice market in Kandy. Absolutely magical!</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/100?img=47" alt="Nimal" class="testimonial-avatar">
+                            <div>
+                                <div class="testimonial-name">Nimal Perera</div>
+                                <div class="testimonial-role">Colombo, Sri Lanka</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">Best cold brew in Colombo, hands down. The coconut twist is genius. I come here every morning before work — it's become my ritual. Love the cozy ambience too!</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/100?img=32" alt="Priya" class="testimonial-avatar">
+                            <div>
+                                <div class="testimonial-name">Priya Jayawardena</div>
+                                <div class="testimonial-role">Nugegoda, Sri Lanka</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">As a tourist visiting Colombo, Kopi House was the highlight of my trip. The staff are so welcoming and the coffee truly showcases Sri Lanka's incredible produce.</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/100?img=12" alt="Emma" class="testimonial-avatar">
+                            <div>
+                                <div class="testimonial-name">Emma Thompson</div>
+                                <div class="testimonial-role">London, UK 🇬🇧</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- ============================================================
+         LOCATION & CONTACT
+         ============================================================ -->
+    <section class="location-section" id="contact">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-label justify-content-center" data-aos="fade-down">Find Us</div>
+                <h2 class="section-title" data-aos="fade-up">Visit <em>Kopi House</em></h2>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="info-card">
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <div class="info-label">Our Location</div>
+                                <div class="info-value">Kandy Road Matale, Nalanda<br>Central Province, Sri Lanka 🇱🇰</div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <div class="info-label">Opening Hours</div>
+                                <div class="info-value">
+                                    Mon – Fri: 7:00 AM – 10:00 PM<br>
+                                    Sat – Sun: 7:00 AM – 11:00 PM<br>
+                                    <span style="color:var(--leaf);font-size:0.82rem;font-weight:600">✓ Open on Public Holidays</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <div class="info-label">Phone & WhatsApp</div>
+                                <div class="info-value">
+                                    <a href="tel:+94771234567" style="color:var(--espresso);text-decoration:none">+94 77 123 4567</a><br>
+                                    <a href="tel:+94112345678" style="color:var(--espresso);text-decoration:none">+94 11 234 5678</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <div class="info-label">Email Us</div>
+                                <div class="info-value">
+                                    <a href="mailto:hello@kopihouse.lk" style="color:var(--espresso);text-decoration:none">hello@kopihouse.lk</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social -->
+                        <div style="margin-top:8px;padding-top:24px;border-top:1px solid var(--cream)">
+                            <div class="info-label mb-3">Follow Us</div>
+                            <div style="display:flex;gap:10px">
+                                <a href="#" style="width:40px;height:40px;border-radius:50%;background:#1877f2;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;font-size:0.9rem"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;font-size:0.9rem"><i class="fab fa-instagram"></i></a>
+                                <a href="#" style="width:40px;height:40px;border-radius:50%;background:#1da1f2;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;font-size:0.9rem"><i class="fab fa-twitter"></i></a>
+                                <a href="https://wa.me/94771234567" style="width:40px;height:40px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;font-size:0.9rem"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="map-embed">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h4>Kopi House, Matale</h4>
+                            <p>Kandy Road Matale, Nalanda 21082<br>Sri Lanka</p>
+                            <a href="https://www.google.com/maps/place/Sarathara+Artist+Mirror+Cafe+%26+Family+Restaurant/@7.6558727,80.6252953,15z/data=!4m10!1m2!2m1!1scoffe+shop+near+Madawala+Ulpotha!3m6!1s0x3ae353f5ed47a95f:0x3618ebccbc89066d!8m2!3d7.6558714!4d80.6350948!15sCiBjb2ZmZSBzaG9wIG5lYXIgTWFkYXdhbGEgVWxwb3RoYVoiIiBjb2ZmZSBzaG9wIG5lYXIgbWFkYXdhbGEgdWxwb3RoYZIBBGNhZmWaASNDaFpEU1VoTk1HOW5TMFZKUTBGblNVTmtiMGx4TTBkM0VBReABAPoBBQiLARAg!16s%2Fg%2F11ssc3yqgc?entry=ttu&g_ep=EgoyMDI2MDIxNy4wIKXMDSoASAFQAw%3D%3D" target="_blank"
+                               style="background:var(--gold);color:var(--espresso);padding:12px 28px;border-radius:50px;text-decoration:none;font-weight:700;font-size:0.9rem;margin-top:8px">
+                                <i class="fas fa-directions me-2"></i>Get Directions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         NEWSLETTER
+         ============================================================ -->
+    <section class="newsletter-section">
+        <div class="container text-center">
+            <div data-aos="fade-up">
+                <div class="section-label justify-content-center" style="color:rgba(245,230,200,0.6)">
+                    <span style="width:30px;height:1px;background:rgba(245,230,200,0.4);display:inline-block"></span>
+                    Stay Connected
+                    <span style="width:30px;height:1px;background:rgba(245,230,200,0.4);display:inline-block"></span>
+                </div>
+                <h3 class="newsletter-title">Get Exclusive Offers & Updates</h3>
+                <p class="newsletter-text">Subscribe to our newsletter and be the first to know about new blends, seasonal specials and events.</p>
+                <div class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address...">
+                    <button class="newsletter-btn">Subscribe ☕</button>
+                </div>
+                <p style="color:rgba(245,230,200,0.4);font-size:0.78rem;margin-top:12px">
+                    No spam. Unsubscribe anytime. We respect your privacy.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand">Kopi<span>House</span></div>
+                    <p class="footer-tagline">
+                        Sri Lanka's finest coffee experience. Handcrafted with Ceylon beans, served with island warmth since 2015.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                        <a href="https://wa.me/94771234567" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-heading">Navigate</div>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-heading">Our Menu</div>
+                    <ul class="footer-links">
+                        <li><a href="#menu">Hot Coffees</a></li>
+                        <li><a href="#menu">Cold Brews</a></li>
+                        <li><a href="#menu">Signature Blends</a></li>
+                        <li><a href="#menu">Bakery & Food</a></li>
+                        <li><a href="#menu">Desserts</a></li>
+                        <li><a href="#menu">Seasonal Specials</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-heading">Visit Us</div>
+                    <ul class="footer-links">
+                        <li><a href="#">📍 Kandy Road Matale, Nalanda</a></li>
+                        <li><a href="tel:+94771234567">📞 +94 77 123 4567</a></li>
+                        <li><a href="mailto:hello@kopihouse.lk">✉️ hello@kopihouse.lk</a></li>
+                        <li style="color:rgba(245,230,200,0.5);font-size:0.85rem;margin-top:8px">
+                            🕐 Mon–Fri: 7AM – 10PM<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sat–Sun: 7AM – 11PM
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <span>© 2025 <a href="#">KopiHouse</a>. All rights reserved. Made with ☕ in Sri Lanka 🇱🇰</span>
+                <span>
+                    <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+                    <a href="#">Terms of Service</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/94771234567" class="whatsapp-float" target="_blank" title="Order on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#home" class="back-top" id="backTop" title="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // ============================================================
+        // AOS Init
+        // ============================================================
+        AOS.init({ duration: 700, once: true, offset: 60 });
+
+        // ============================================================
+        // Navbar Scroll Effect
+        // ============================================================
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+
+            // Back to top
+            document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+        });
+
+        // ============================================================
+        // Menu Filter
+        // ============================================================
+        function filterMenu(btn, cat) {
+            // Update active tab
+            document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Show/hide items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                const show = cat === 'all' || item.dataset.cat === cat;
+                item.style.display = show ? '' : 'none';
+                if (show) {
+                    item.style.animation = 'fadeInUp 0.4s ease forwards';
+                }
+            });
+        }
+
+        // ============================================================
+        // Countdown Timer (for today's offer - resets at midnight)
+        // ============================================================
+        function updateTimer() {
+            const now  = new Date();
+            const end  = new Date();
+            end.setHours(23, 59, 59, 0);
+            const diff = Math.max(0, end - now);
+
+            const h = Math.floor(diff / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+
+            document.getElementById('t-h').textContent = String(h).padStart(2,'0');
+            document.getElementById('t-m').textContent = String(m).padStart(2,'0');
+            document.getElementById('t-s').textContent = String(s).padStart(2,'0');
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // ============================================================
+        // Newsletter Form
+        // ============================================================
+        document.querySelector('.newsletter-btn').addEventListener('click', function() {
+            const input = document.querySelector('.newsletter-input');
+            if (input.value && input.value.includes('@')) {
+                this.textContent = '✅ Subscribed!';
+                this.style.background = '#0e9f6e';
+                input.value = '';
+                setTimeout(() => {
+                    this.textContent = 'Subscribe ☕';
+                    this.style.background = '';
+                }, 3000);
+            } else {
+                input.style.borderColor = '#e02424';
+                setTimeout(() => input.style.borderColor = '', 2000);
+            }
+        });
+
+        // ============================================================
+        // Smooth active nav highlight on scroll
+        // ============================================================
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 100) current = s.id;
+            });
+            document.querySelectorAll('.nav-link:not(.nav-btn)').forEach(link => {
+                link.style.color = link.getAttribute('href') === '#' + current
+                    ? 'var(--gold)'
+                    : '';
+            });
+        });
+    </script>
+</body>
+</html>
